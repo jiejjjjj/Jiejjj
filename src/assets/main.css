@@ -1,0 +1,36 @@
+@import './base.css';
+
+#app {
+  /* 填满屏幕：移除最大宽度与外边距、清除多余内边距 */
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  font-weight: normal;
+}
+
+a,
+.green {
+  text-decoration: none;
+  color: hsla(160, 100%, 37%, 1);
+  transition: 0.4s;
+  padding: 3px;
+}
+
+@media (hover: hover) {
+  a:hover {
+    background-color: hsla(160, 100%, 37%, 0.2);
+  }
+}
+
+@media (min-width: 1024px) {
+  /* 不要把 body 设为 flex 并垂直居中，避免页面在大屏被垂直居中导致上下空白 */
+  body {
+    display: block;
+  }
+
+  #app {
+    display: grid;
+    grid-template-columns: 1fr;
+    padding: 0; /* 保持在大屏也不产生全局左右内边距 */
+  }
+}
